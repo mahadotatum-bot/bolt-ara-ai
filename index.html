@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090c" />
+    <title>BOLTARA AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-row">
+          <button class="brand" id="newChat" aria-label="Start new chat">
+            <span class="brand-mark"><i></i><i></i><i></i></span>
+            <span>BOLTARA</span>
+          </button>
+          <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Close sidebar">×</button>
+        </div>
+
+        <button class="new-chat" id="newChatButton">
+          <span class="plus">+</span>
+          <span>New chat</span>
+          <kbd>⌘ K</kbd>
+        </button>
+
+        <nav class="history" aria-label="Conversation history">
+          <p class="history-label">Today</p>
+          <button class="history-item active" data-chat="Welcome to Boltara">
+            <span>Welcome to Boltara</span><span class="history-more">•••</span>
+          </button>
+          <button class="history-item" data-chat="Landing page copy">
+            <span>Landing page copy</span><span class="history-more">•••</span>
+          </button>
+          <p class="history-label">Yesterday</p>
+          <button class="history-item" data-chat="Python API integration">
+            <span>Python API integration</span><span class="history-more">•••</span>
+          </button>
+          <button class="history-item" data-chat="Marketing campaign ideas">
+            <span>Marketing campaign ideas</span><span class="history-more">•••</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="profile">
+            <span class="avatar">MH</span>
+            <span class="profile-copy"><strong>Mahad</strong><small>Free plan</small></span>
+            <span class="dots">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">☰</button>
+          <button class="model-select" id="modelSelect">BOLTARA 3.1 <span>⌄</span></button>
+          <button class="icon-btn share-btn" aria-label="Share conversation">↗</button>
+        </header>
+
+        <section class="chat" id="chat">
+          <div class="welcome" id="welcome">
+            <div class="orb" aria-hidden="true">
+              <span class="orb-core"></span>
+            </div>
+            <h1>What can I help you build?</h1>
+            <p>Ask anything, create anything, explore ideas.</p>
+
+            <div class="suggestions">
+              <button data-prompt="Help me plan a focused week">
+                <span class="suggestion-icon">✦</span>
+                <span><strong>Plan a productive week</strong><small>Prioritize goals and build a routine</small></span>
+              </button>
+              <button data-prompt="Create a mobile app concept for me">
+                <span class="suggestion-icon">◫</span>
+                <span><strong>Create a fresh concept</strong><small>Turn an idea into an app</small></span>
+              </button>
+              <button data-prompt="Explain a complex topic simply">
+                <span class="suggestion-icon">◎</span>
+                <span><strong>Explain anything</strong><small>Break down a complex topic</small></span>
+              </button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <div class="composer-wrap">
+          <div class="tools-panel" id="toolsPanel">
+            <button data-tool="Search" data-prompt="Search the web for "><span>⌕</span><div><strong>Search</strong><small>Find real-time information</small></div></button>
+            <button data-tool="Analyze image"><span>◉</span><div><strong>Analyze image</strong><small>Understand an uploaded image</small></div></button>
+            <button data-tool="Write"><span>✎</span><div><strong>Write</strong><small>Create polished text</small></div></button>
+            <button data-tool="Code"><span>&lt;/&gt;</span><div><strong>Code</strong><small>Build or debug software</small></div></button>
+          </div>
+
+          <form class="composer" id="composer">
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <textarea id="promptInput" rows="1" placeholder="Message BOLTARA…" aria-label="Message BOLTARA"></textarea>
+            <div class="composer-actions">
+              <button type="button" class="tool-toggle" id="toolToggle" aria-label="Open AI tools">＋ <span>Tools</span></button>
+              <div class="right-actions">
+                <button type="button" class="action-btn" id="uploadBtn" aria-label="Upload image">⌁</button>
+                <button type="button" class="action-btn mic" id="micBtn" aria-label="Voice input">♩</button>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+              </div>
+            </div>
+          </form>
+          <p class="disclaimer">BOLTARA can make mistakes. Check important information.</p>
+        </div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
